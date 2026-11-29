@@ -7,21 +7,21 @@
 <title>Outheart</title>
 <style>
   /* ---------- Fonts ---------- */
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
 
   /* ---------- Tokens ---------- */
   :root{
-    --ivory:#FBF4EC;
-    --cream:#ECDECC;
-    --sand:#F3E7DA;
+    --ivory:#F0E0D0;
+    --cream:#E9D5C1;
+    --sand:#F7ECE1;
     --bronze:#A97F52;
     --bronze-deep:#6E4F30;
     --rosewood:#7A2E38;
     --rosewood-deep:#5C2029;
     --sage:#77896C;
     --ink:#3B2A28;
-    --ink-soft:rgba(59,42,40,.68);
-    --line:rgba(59,42,40,.14);
+    --ink-soft:rgba(59,42,40,.8);
+    --line:rgba(59,42,40,.16);
     --ring:#A97F52;
     --radius-a: 2px 22px 2px 22px;
     --radius-b: 22px 2px 22px 2px;
@@ -63,7 +63,7 @@
     margin:0;
     background:var(--ivory);
     color:var(--ink);
-    font-family:'Karla',ui-sans-serif,system-ui,sans-serif;
+    font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
   }
@@ -73,14 +73,14 @@
   :focus-visible{outline:2px solid var(--ring);outline-offset:3px}
 
   h1,h2,h3{
-    font-family:'Fraunces',ui-serif,Georgia,serif;
+    font-family:'Cormorant Garamond',ui-serif,Georgia,serif;
     font-weight:500;
     line-height:1.08;
     margin:0;
     text-wrap:balance;
   }
   .eyebrow{
-    font-family:'Karla',sans-serif;
+    font-family:'Montserrat',sans-serif;
     font-weight:700;
     font-size:.72rem;
     letter-spacing:.16em;
@@ -88,7 +88,7 @@
     color:var(--rosewood);
   }
   .italic-line{
-    font-family:'Fraunces',serif;
+    font-family:'Cormorant Garamond',serif;
     font-style:italic;
     font-weight:400;
   }
@@ -130,7 +130,7 @@
   }
   .brand img{height:34px;width:auto}
   .brand span{
-    font-family:'Fraunces',serif;
+    font-family:'Cormorant Garamond',serif;
     font-weight:500;
     font-size:1.18rem;
     letter-spacing:.02em;
@@ -165,7 +165,7 @@
     display:inline-flex;
     align-items:center;
     gap:8px;
-    font-family:'Karla',sans-serif;
+    font-family:'Montserrat',sans-serif;
     font-weight:700;
     font-size:.95rem;
     text-decoration:none;
@@ -269,7 +269,7 @@
     gap:12px;
   }
   .card .num{
-    font-family:'Fraunces',serif;
+    font-family:'Cormorant Garamond',serif;
     font-style:italic;
     color:var(--bronze);
     font-size:1.6rem;
@@ -290,6 +290,12 @@
     width:8px;height:8px;border-radius:50%;
     background:var(--sage);margin-top:7px;flex:none;
   }
+
+  /* ---------- Retreat ---------- */
+  .retreat{background:var(--cream)}
+  .retreat .lede{max-width:62ch;font-size:1.02rem}
+  .retreat .lede.italic-line{font-size:1.2rem;max-width:none}
+  .retreat .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 
   /* ---------- Join ---------- */
   .join{background:var(--cream)}
@@ -362,9 +368,73 @@
     font-size:.78rem;
     color:var(--ink-soft);
   }
-  .retreat-link{margin-top:auto;padding-top:6px;font-weight:700;font-size:.92rem;color:var(--rosewood);text-decoration:none}
-  .retreat-link:hover{text-decoration:underline}
-  @media (max-width:560px){ nav.links a[href="/retreat/"]{display:none} }
+  /* ---------- Founder ---------- */
+  .founder-grid{
+    display:grid;
+    grid-template-columns:minmax(0,.78fr) minmax(0,1fr);
+    gap:clamp(30px,6vw,72px);
+    align-items:center;
+  }
+  .founder-photo{
+    margin:0;
+    border-radius:999px 999px 6px 6px;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    max-height:620px;
+    background:var(--sand);
+  }
+  .founder-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  .founder h2{font-size:clamp(1.5rem,3vw,2.15rem);margin-top:4px}
+  .founder .tagline-lg{
+    margin-top:10px;
+    font-size:clamp(1.2rem,2.4vw,1.55rem);
+    color:var(--rosewood);
+  }
+  .founder .body{margin-top:22px;display:flex;flex-direction:column;gap:16px}
+  .founder .pull{margin-top:26px;font-size:clamp(1.2rem,2.4vw,1.5rem)}
+  .trainings{
+    list-style:none;
+    margin:28px 0 0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 24px;
+  }
+  .trainings li{padding:12px 0;border-top:1px solid var(--line)}
+  .trainings strong{
+    display:block;
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    color:var(--ink);
+    font-size:1.02rem;
+  }
+  .trainings span{font-size:.86rem;color:var(--ink-soft)}
+  .founder .sign{margin-top:24px;font-size:1.25rem;color:var(--bronze-deep)}
+  @media (max-width:820px){
+    .founder-grid{grid-template-columns:1fr}
+    .founder-photo{max-width:340px;width:100%;margin-inline:auto;aspect-ratio:4/5}
+  }
+  @media (max-width:520px){ .trainings{grid-template-columns:1fr} }
+  @media (max-width:600px){ nav.links a:not(.cta){display:none} }
+  /* ---------- Type tuning for Cormorant Garamond + Montserrat Light ---------- */
+  body{font-weight:300}
+  .eyebrow{font-weight:600}
+  .italic-line{font-weight:500}
+  h1,h2,h3{font-weight:500}
+  .brand span{font-size:1.45rem}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.1rem)}
+  .story h2,.offerings h2,.join h2,.founder h2,.retreat h2{font-size:clamp(1.85rem,3.8vw,2.7rem)}
+  .pull{font-size:clamp(1.5rem,3vw,2rem)}
+  .card h3{font-size:1.45rem}
+  .card .num{font-size:1.9rem}
+  .founder .tagline-lg{font-size:clamp(1.4rem,2.8vw,1.8rem)}
+  .founder .pull{font-size:clamp(1.45rem,2.8vw,1.8rem)}
+  .trainings strong{font-size:1.22rem}
+  .founder .sign{font-size:1.5rem}
+  .foot-brand .tagline{font-size:1.1rem}
+  nav.links{font-weight:500}
+  .btn{font-weight:600}
+  .field label{font-weight:600}
 </style>
 
 </head>
@@ -377,9 +447,10 @@
     </a>
     <nav class="links">
       <a href="#story">Story</a>
+      <a href="#founder">Founder</a>
       <a href="#circles">Circles</a>
-      <a href="/retreat/">Aswan Retreat</a>
-      <a href="#join" class="cta">Join the waitlist</a>
+      <a href="#retreat">Retreat</a>
+      <a href="#join" class="cta">Join the circle</a>
     </nav>
   </div>
 </header>
@@ -391,7 +462,7 @@
       <h1 class="italic-line">A safe space to rise and remember.</h1>
       <p class="lede">In a culture of closed doors and high walls, women often carry their truths in silence. Outheart is a sanctuary — a place where hearts can open fully, free from judgment, fear, or taboo.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#join">Join the waitlist</a>
+        <a class="btn btn-primary" href="#join">Join the circle</a>
         <a class="btn btn-ghost" href="#story">Read our story</a>
       </div>
       <p class="format-note">Workshops, healing circles &amp; retreats — held in person, in spaces chosen with care.</p>
@@ -420,6 +491,38 @@
     <svg viewBox="0 0 120 20" fill="none"><path d="M2 10c14-10 28 10 42 0s28-10 42 0 28 10 32 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
   </div>
 
+  <section class="founder" id="founder">
+    <div class="wrap founder-grid">
+      <figure class="founder-photo">
+        <img src="/images/malak-founder.jpg" alt="Malak, founder of Outheart, seated in a Bali yoga pavilion with her hands in prayer and eyes closed" />
+      </figure>
+      <div>
+        <p class="eyebrow">Meet the founder</p>
+        <h2>Malak</h2>
+        <p class="tagline-lg italic-line">A woman learning to live from the heart.</p>
+        <div class="body">
+          <p>For the past ten years, I've been on a journey of self-discovery, healing and spirituality, exploring embodiment and spiritual practices. Learning to listen to my body, meet the parts of myself I had hidden away, and slowly unlearn the stories and expectations that shaped who I thought I had to be. A few years ago, I began sharing my yoga journey with others.</p>
+          <p>Professionally, I work in infrastructure investments. I love creating projects, seeing them come to life, and knowing they serve people's most basic needs. And I'm equally passionate about the spiritual practices that shape me.</p>
+        </div>
+        <p class="pull italic-line">I don't have to fit into one box to honour who I am.</p>
+        <div class="body">
+          <p>Outheart was born from a dream I held for years: to create spaces where women can feel safe enough to soften, brave enough to speak, and free enough to discover who they are beyond the roles, labels and expectations placed upon them.</p>
+        </div>
+        <ul class="trainings" aria-label="Training">
+          <li><strong>Tantra Hatha Yoga</strong><span>200-hour teacher training</span></li>
+          <li><strong>Hatha Yoga</strong><span>200-hour teacher training</span></li>
+          <li><strong>Reiki</strong><span>Level 2 practitioner</span></li>
+          <li><strong>Somatic Trauma Therapy</strong><span>100-hour training</span></li>
+        </ul>
+        <p class="sign italic-line">With an open heart, Malak</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 120 20" fill="none"><path d="M2 10c14-10 28 10 42 0s28-10 42 0 28 10 32 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+  </div>
+
   <section class="offerings" id="circles">
     <div class="wrap">
       <p class="eyebrow">How we gather</p>
@@ -441,13 +544,46 @@
           <span class="num">III.</span>
           <h3>Retreats</h3>
           <p>Extended time away together, in safe venues chosen with care, to rest fully into the body and the group.</p>
-          <a class="retreat-link" href="/retreat/">Now open: Aswan, 27–31 Jan 2027 →</a>
         </article>
       </div>
 
       <div class="hybrid-note">
         <span class="dot"></span>
         <p>Every offering is held in person, in spaces chosen with care — where the room itself becomes part of the circle.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 120 20" fill="none"><path d="M2 10c14-10 28 10 42 0s28-10 42 0 28 10 32 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+  </div>
+
+  <section class="retreat" id="retreat">
+    <div class="wrap">
+      <p class="eyebrow">The first retreat</p>
+      <h2>Between River and Roots</h2>
+      <p class="lede italic-line">A Return to the Self.</p>
+      <p class="lede">Five days by the Nile, in Aswan — a small circle of women gathering for embodiment, inner exploration, sisterhood, and a return to place.</p>
+
+      <ul class="trainings">
+        <li><strong>27–31 January 2027</strong><span>5 days, 4 nights · Wednesday to Sunday</span></li>
+        <li><strong>Ayujidda Nubian House</strong><span>Heissa Island, Aswan — by the Nile</span></li>
+        <li><strong>Only 6–8 women</strong><span>An intentionally small circle</span></li>
+        <li><strong>Held by Malak</strong><span>Yoga teacher · @sheshineyogini</span></li>
+      </ul>
+
+      <ul class="trainings">
+        <li><strong>Embodiment</strong><span>Yoga, Yoga Nidra, and moving through the body</span></li>
+        <li><strong>Inner exploration</strong><span>Journaling, reflection, and quiet</span></li>
+        <li><strong>Sisterhood</strong><span>Circles, cacao ceremony, shared ritual</span></li>
+        <li><strong>Connection to place</strong><span>The river, the island, Nubian village and culture</span></li>
+      </ul>
+
+      <p class="pull italic-line">Sailing along the Nile. Philae Temple. The Botanical Garden. A Nubian village. Two cacao ceremonies, and a closing ritual — before a slow morning and the journey home.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:malak.shishiny@outlook.com?subject=Retreat%20enquiry%20%E2%80%94%20Between%20River%20and%20Roots">Enquire about the retreat</a>
+        <a class="btn btn-ghost" href="/retreat/">See the full retreat details</a>
       </div>
     </div>
   </section>
@@ -474,7 +610,7 @@
           <label for="email">Email address</label>
           <input id="email" name="Email" type="email" placeholder="you@example.com" required />
         </div>
-        <button class="btn btn-primary" type="submit">Join the waitlist</button>
+        <button class="btn btn-primary" type="submit">Join the circle</button>
         <p class="fine">This opens your email app so your details reach us directly — no account, no spam.</p>
         <p class="fine confirm" id="waitlistConfirm" hidden>Thank you for joining — if your email app opened, just hit send. If it didn't, you can reach us directly at <a href="mailto:malak.shishiny@outlook.com">malak.shishiny@outlook.com</a>.</p>
       </form>
@@ -491,8 +627,9 @@
       </div>
       <div class="foot-links">
         <a href="#story">Story</a>
+        <a href="#founder">Founder</a>
         <a href="#circles">Circles</a>
-        <a href="/retreat/">Aswan Retreat</a>
+        <a href="#retreat">Retreat</a>
         <a href="#join">Join</a>
         <a href="mailto:malak.shishiny@outlook.com">Contact</a>
         <a href="https://instagram.com/outheart.space" target="_blank" rel="noopener">Instagram</a>
@@ -525,5 +662,5 @@
   }catch(e){}
 })();
 </script>
-
-</body></html>
+</body>
+</html>
